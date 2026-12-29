@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# If the request is not a directory
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# If the request is missing extension but .php exists
+RewriteCond %{REQUEST_FILENAME}\.php -f
+
+# Redirect internally to the .php file
+RewriteRule ^([^/]+)$ $1.php [L]

@@ -1,0 +1,50 @@
+/* -----Fonts Links----- */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Waterfall&display=swap");
+
+/* First, load the custom font */
+@font-face {
+  font-family: "BrittanySignature";
+  src: url("../fonts/BrittanySignature.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+:root {
+  --montserrat: "Montserrat", sans-serif;
+  --inter: "Inter", sans-serif;
+  /* --waterfall: "Waterfall", cursive, sans-serif; */
+  --waterfall: "BrittanySignature", sans-serif;
+}
+
+.navbar {
+  z-index: 9999;
+}
+
+.footer {
+  padding: 40px 50px;
+  background-color: #ede8e5;
+  border-top: none !important;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 20px 20px !important;
+    background-color: #ede8e5;
+    border-top: 2px solid #414141;
+  }
+
+  .footer img {
+    width: 230px !important;
+  }
+
+  .social-links {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .footer-links a {
+    font-size: 16px;
+  }
+}

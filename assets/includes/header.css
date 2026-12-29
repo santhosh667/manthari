@@ -1,0 +1,188 @@
+/* ============================================================
+   MANTHARI — SHARED MODERN GLASSMORPHIC HEADER
+   Used across all website pages via assets/includes/header.php
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+/* Scroll progress hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #946c37, #c2965a, #e2c598);
+  z-index: 10002;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+.navbar.m-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10000;
+  background: rgba(18, 14, 11, 0.92) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 13px 6% !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid rgba(194, 150, 90, 0.2);
+  transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Home page hero starts translucent and darkens smoothly on scroll */
+body.home-page .navbar.m-navbar {
+  background: linear-gradient(180deg, rgba(16, 13, 10, 0.72) 0%, rgba(16, 13, 10, 0.18) 100%) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 16px 6% !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.navbar.m-navbar.is-scrolled,
+body.home-page .navbar.m-navbar.is-scrolled {
+  background: rgba(20, 16, 13, 0.95) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 10px 6% !important;
+  border-bottom-color: rgba(194, 150, 90, 0.25);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+}
+
+.navbar.m-navbar .navbar-brand img {
+  width: 166px;
+  height: auto;
+  mix-blend-mode: screen;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar.m-navbar.is-scrolled .navbar-brand img {
+  width: 148px;
+}
+
+.navbar.m-navbar .navbar-brand:hover img {
+  transform: scale(1.03);
+}
+
+.navbar.m-navbar .nav-item {
+  margin: 0 14px;
+}
+
+.navbar.m-navbar .nav-link {
+  position: relative;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 8px 2px !important;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar.m-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 1.5px;
+  background: #c2965a;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar.m-navbar .nav-link:hover,
+.navbar.m-navbar .nav-link.active {
+  color: #e2c598 !important;
+}
+
+.navbar.m-navbar .nav-link:hover::after,
+.navbar.m-navbar .nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.navbar.m-navbar .m-nav-socials {
+  gap: 8px;
+  margin-left: 16px;
+}
+
+.navbar.m-navbar .m-nav-socials .nav-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar.m-navbar .m-nav-socials .nav-link::after {
+  display: none;
+}
+
+.navbar.m-navbar .m-nav-socials .nav-link i {
+  font-size: 0.92rem;
+}
+
+.navbar.m-navbar .m-nav-socials .nav-link:hover {
+  background: #c2965a;
+  border-color: #c2965a;
+  color: #161311 !important;
+  transform: translateY(-2px);
+}
+
+.navbar.m-navbar .navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+.navbar.m-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(194, 150, 90, 0.45);
+}
+
+.navbar.m-navbar .navbar-toggler i {
+  font-size: 1.25rem !important;
+  color: #fff !important;
+}
+
+@media (max-width: 991px) {
+  .navbar.m-navbar,
+  body.home-page .navbar.m-navbar {
+    background: rgba(16, 13, 10, 0.95) !important;
+    padding: 12px 18px !important;
+  }
+
+  .navbar.m-navbar .navbar-collapse {
+    margin-top: 12px;
+    padding: 14px 0 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .navbar.m-navbar .nav-item {
+    margin: 4px 0;
+  }
+
+  .navbar.m-navbar .m-nav-socials {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar.m-navbar .navbar-brand img {
+    width: 142px;
+  }
+}
