@@ -186,7 +186,7 @@
 <script src="assets/includes/prefooter.js?v=1"></script>
 
 <!-- Global Luxury Enquiry Modal (Replaces standalone enquiry.php across ALL pages) -->
-<link rel="stylesheet" href="assets/includes/enquiry-modal.css?v=6">
+<link rel="stylesheet" href="assets/includes/enquiry-modal.css?v=7">
 <div class="gm-modal" id="globalEnquiryModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
   <div class="gm-backdrop" data-gm-close></div>
   <div class="gm-dialog">
@@ -308,9 +308,27 @@
         </div>
 
         <div class="gm-success" id="gmSuccess">
-          <div class="gm-ok-icon"><i class="fa-solid fa-check"></i></div>
-          <h4>Enquiry Received</h4>
-          <p>Thank you! Our export specialists will review your request and respond shortly.</p>
+          <div class="gm-ok-stage" aria-hidden="true">
+            <span class="gm-burst">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <svg class="gm-check-svg" viewBox="0 0 64 64">
+              <circle class="gm-check-ring" cx="32" cy="32" r="28" />
+              <path class="gm-check-tick" d="M18 33.5 L27.6 42.6 L46.2 22.8" />
+            </svg>
+          </div>
+          <span class="gm-ok-pill"><i class="fa-solid fa-paper-plane"></i> Sent to Export Desk</span>
+          <h4 class="gm-ok-title">Enquiry Received</h4>
+          <span class="gm-ok-line" aria-hidden="true"></span>
+          <p class="gm-ok-desc">Thank you! Our export specialists will review your request and respond shortly.</p>
+          <div class="gm-ok-steps" aria-hidden="true">
+            <span class="is-done"><em>1</em> Received</span>
+            <span class="gm-ok-dot"></span>
+            <span class="is-active"><em>2</em> Reviewing</span>
+            <span class="gm-ok-dot"></span>
+            <span><em>3</em> 24h Reply</span>
+          </div>
           <button type="button" class="gm-done-btn" data-gm-close>Done</button>
         </div>
       </div>
