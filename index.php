@@ -117,7 +117,7 @@
           </div>
 
           <div class="hero-actions hero-stagger" style="--d: 1.08s;">
-            <a href="enquiry.php" class="btn-m btn-m-gold"
+            <a href="#enquiry" class="btn-m btn-m-gold"
                data-open-enquiry
                data-modal-eyebrow="Wholesale &amp; Export"
                data-modal-title="Request a Wholesale Quote"
@@ -126,7 +126,7 @@
               <span>Request Wholesale Quote</span>
               <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <a href="product.php" class="btn-m btn-m-ghost">
+            <a href="collection.php" class="btn-m btn-m-ghost">
               <span>Explore Collections</span>
             </a>
           </div>
@@ -307,7 +307,7 @@
           </div>
 
           <div class="offer-actions">
-            <a href="enquiry.php" class="btn-m btn-m-gold"
+            <a href="#enquiry" class="btn-m btn-m-gold"
                data-open-enquiry
                data-modal-eyebrow="15% First-Time Offer"
                data-modal-title="Claim Your Exclusive Offer"
@@ -385,11 +385,11 @@
                     <span>Colorfast Checks</span>
                   </div>
                   <div class="ps-actions">
-                    <a href="product.php#essential" class="btn-m btn-m-dark">
+                    <a href="collection.php" class="btn-m btn-m-dark">
                       <span>View Essentials</span>
                       <i class="fa-solid fa-arrow-right"></i>
                     </a>
-                    <a href="enquiry.php" class="ps-quote-link"
+                    <a href="#enquiry" class="ps-quote-link"
                        data-open-enquiry
                        data-modal-eyebrow="Essentials Range"
                        data-modal-title="Quote for Essentials Towels"
@@ -413,11 +413,11 @@
                     <span>Embroidered Borders</span>
                   </div>
                   <div class="ps-actions">
-                    <a href="product.php#luxury" class="btn-m btn-m-dark">
+                    <a href="collection.php" class="btn-m btn-m-dark">
                       <span>View Premiums</span>
                       <i class="fa-solid fa-arrow-right"></i>
                     </a>
-                    <a href="enquiry.php" class="ps-quote-link"
+                    <a href="#enquiry" class="ps-quote-link"
                        data-open-enquiry
                        data-modal-eyebrow="Premiums Range"
                        data-modal-title="Quote for Premiums Towels"
@@ -441,11 +441,11 @@
                     <span>Azo-Free Eco Dyes</span>
                   </div>
                   <div class="ps-actions">
-                    <a href="product.php#organic" class="btn-m btn-m-dark">
+                    <a href="collection.php" class="btn-m btn-m-dark">
                       <span>View Organics</span>
                       <i class="fa-solid fa-arrow-right"></i>
                     </a>
-                    <a href="enquiry.php" class="ps-quote-link"
+                    <a href="#enquiry" class="ps-quote-link"
                        data-open-enquiry
                        data-modal-eyebrow="Organics Range"
                        data-modal-title="Quote for Organic Towels"
@@ -675,7 +675,7 @@
                 <span><i class="fa-solid fa-check"></i> Double-Stitched Hems</span>
                 <span><i class="fa-solid fa-check"></i> Bleach-Safe</span>
               </div>
-              <a href="enquiry.php" class="sector-cta"
+              <a href="#enquiry" class="sector-cta"
                  data-open-enquiry
                  data-modal-eyebrow="Hospitality Supply"
                  data-modal-title="Hotel &amp; Resort Towel Quote"
@@ -704,7 +704,7 @@
                 <span><i class="fa-solid fa-check"></i> Hypoallergenic</span>
                 <span><i class="fa-solid fa-check"></i> Quick-Dry</span>
               </div>
-              <a href="enquiry.php" class="sector-cta"
+              <a href="#enquiry" class="sector-cta"
                  data-open-enquiry
                  data-modal-eyebrow="Wellness &amp; Spa"
                  data-modal-title="Organic Spa Towel Quote"
@@ -733,7 +733,7 @@
                 <span><i class="fa-solid fa-check"></i> Woven Labels</span>
                 <span><i class="fa-solid fa-check"></i> Low MOQ</span>
               </div>
-              <a href="enquiry.php" class="sector-cta"
+              <a href="#enquiry" class="sector-cta"
                  data-open-enquiry
                  data-modal-eyebrow="Private Label"
                  data-modal-title="Launch Your Towel Line"
@@ -819,7 +819,7 @@
               </div>
 
               <div class="mt-4">
-                <a href="enquiry.php" class="btn-m btn-m-dark"
+                <a href="#enquiry" class="btn-m btn-m-dark"
                    data-open-enquiry
                    data-modal-eyebrow="Quality &amp; Specs"
                    data-modal-title="Request Export Specifications"
@@ -940,7 +940,7 @@
                 <h3>5 Reasons Why Indian Towels Are in High Demand Worldwide</h3>
                 <p>From superior long-staple cotton to sustainable dyeing, discover why global retailers source from India.</p>
                 <div class="folio-hem" aria-hidden="true"></div>
-                <a href="product.php" class="collection-link">
+                <a href="collection.php" class="collection-link">
                   <span>Explore Range</span>
                   <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -962,7 +962,7 @@
                 <h3>GSM Explained: Choosing the Right Towel Weight for Hotels &amp; Retail</h3>
                 <p>Understand the difference between 400, 550, and 700 GSM weaves to pick the ideal balance of plushness and drying speed.</p>
                 <div class="folio-hem" aria-hidden="true"></div>
-                <a href="product.php#luxury" class="collection-link">
+                <a href="collection.php" class="collection-link">
                   <span>Compare Weights</span>
                   <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -1126,7 +1126,7 @@
               </li>
             </ul>
 
-            <a href="enquiry.php" class="m-modal-full-link">
+            <a href="#enquiry" class="m-modal-full-link">
               <span>Open full enquiry page</span>
               <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>

@@ -1,6 +1,11 @@
 <?php
 $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 ?>
+<!-- Shared Google Fonts (ensures identical loader & typography on ALL pages) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <!-- Font Awesome (shared across all pages) -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
   integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
@@ -13,10 +18,9 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 $loaderPageLabels = [
   'index.php' => 'Home',
   'about.php' => 'About Manthari',
-  'product.php' => 'Our Collections',
+  'shop.php' => 'Our Collections',
   'collection.php' => 'Product Showcase',
   'contact.php' => 'Contact Desk',
-  'enquiry.php' => 'Trade Enquiry',
   'shipping-policy.php' => 'Shipping Policy',
   'terms-and-conditions.php' => 'Terms & Conditions',
 ];
@@ -69,14 +73,14 @@ $loaderPageLabel = $loaderPageLabels[$currentPage] ?? 'Manthari Exports';
              href="index.php">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link <?php echo ($currentPage === 'product.php' || $currentPage === 'collection.php') ? 'active' : ''; ?>"
-             <?php echo ($currentPage === 'product.php' || $currentPage === 'collection.php') ? 'aria-current="page"' : ''; ?>
-             href="product.php">Shop</a>
-        </li>
-        <li class="nav-item">
           <a class="nav-link <?php echo ($currentPage === 'about.php') ? 'active' : ''; ?>"
              <?php echo ($currentPage === 'about.php') ? 'aria-current="page"' : ''; ?>
              href="about.php">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <?php echo ($currentPage === 'collection.php' || $currentPage === 'shop.php') ? 'active' : ''; ?>"
+             <?php echo ($currentPage === 'collection.php' || $currentPage === 'shop.php') ? 'aria-current="page"' : ''; ?>
+             href="collection.php">Collections</a>
         </li>
         <li class="nav-item">
           <a class="nav-link <?php echo ($currentPage === 'contact.php') ? 'active' : ''; ?>"

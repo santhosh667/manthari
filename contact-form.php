@@ -25,29 +25,32 @@ if ($_POST) {
     /* ------------------- EMAIL ------------------- */
     $body = render_email('email', $data);
     $subject = "New enquiry received from website";
-    $to = "admin@manthari.in";
-    $from = "admin@manthari.in";
+    $toList = ["info@manthari.in", "support@manthari.in", "santhoshkathirvel007@gmail.com"];
+    $from = "info@manthari.in";
 
     $mail = new PHPMailer\PHPMailer\PHPMailer();
     $mail->isSMTP();
     $mail->Host = "smtp.gmail.com";
     $mail->SMTPAuth = true;
-    $mail->Username = "precise3dmdre@gmail.com"; // your Gmail
-    $mail->Password = "nctdxqoxvqhflyaj";        // App password
+    $mail->Username = "santhoshkathirvel007@gmail.com"; // your Gmail
+    $mail->Password = "lsvmugipedlrwtyw";        // App password
     $mail->SMTPSecure = "ssl";
     $mail->Port = 465;
 
     $mail->From = $from;
     $mail->FromName = "Website Contact";
-    $mail->addAddress($to);
+    foreach ($toList as $recipient) {
+        $mail->addAddress($recipient);
+    }
 
     $mail->isHTML(true);
     $mail->Subject = $subject;
     $mail->Body = $body;
 
+    $sentOk = false;
     try {
-        $mail->send();
-        $_SESSION['status'] = "success";
+        $sentOk = $mail->send();
+        $_SESSION['status'] = $sentOk ? "success" : "failure";
     } catch (Exception $e) {
         $_SESSION['status'] = "failure";
     }
@@ -71,20 +74,17 @@ if ($_POST) {
 
     error_log("Google Sheets Response: " . $response);
 
-    /* ------------------- WHATSAPP REDIRECT ------------------- */
-    $whatsappMessage =
-        "Hello, I would like to make an enquiry:%0A" .
-        "Name: {$data['name']}%0A" .
-        "Mobile: {$data['number']}%0A" .
-        "Email: {$data['email']}%0A" .
-        "business: {$data['business']}%0A" .
-        "State: {$data['state']}%0A" .
-        "Query: {$data['query']}";
+    /* ------------------- RESPONSE (NO WHATSAPP REDIRECT) ------------------- */
+    $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
+    if ($isAjax) {
+        header('Content-Type: application/json');
+        echo json_encode([
+            'status' => ($_SESSION['status'] === 'success') ? 'success' : 'error'
+        ]);
+        exit;
+    }
 
-    $whatsappURL = "https://wa.me/916383990217?text=" . $whatsappMessage;
-
-    // Redirect user to WhatsApp after submission
-    header("Location: " . $whatsappURL);
+    header("Location: contact.php?sent=" . (($_SESSION['status'] === 'success') ? '1' : '0'));
     exit;
 }
 ?>

@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="assets/includes/header.css?v=4">
   <link rel="stylesheet" href="assets/includes/footer.css?v=3">
   <link rel="stylesheet" href="assets/CSS/style.css?v=2">
-  <link rel="stylesheet" href="assets/CSS/about.css?v=22">
+  <link rel="stylesheet" href="assets/CSS/about.css?v=23">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
   <!-- Structured Data (WebPage + Organization) -->
@@ -113,11 +113,11 @@
           </p>
 
           <div class="ab-hero-actions">
-            <a href="product.php" class="ab-btn ab-btn-gold">
+            <a href="collection.php" class="ab-btn ab-btn-gold">
               <span>Explore Collections</span>
               <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <a href="enquiry.php" class="ab-btn ab-btn-ghost">
+            <a href="#enquiry" class="ab-btn ab-btn-ghost">
               <span>Partner With Us</span>
             </a>
           </div>
@@ -652,11 +652,11 @@
               <p class="ab-story-motto">&ldquo;Rooted in heritage, built for the world.&rdquo;</p>
 
               <div class="ab-story-actions">
-                <a href="product.php" class="ab-btn ab-btn-dark">
+                <a href="collection.php" class="ab-btn ab-btn-dark">
                   <span>View Collections</span>
                   <i class="fa-solid fa-arrow-right"></i>
                 </a>
-                <a href="enquiry.php" class="ab-btn ab-btn-outline">
+                <a href="#enquiry" class="ab-btn ab-btn-outline">
                   <span>Start an Enquiry</span>
                 </a>
               </div>

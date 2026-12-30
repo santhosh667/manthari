@@ -1,43 +1,109 @@
+<?php
+$eName     = htmlspecialchars($data['name'] ?? '', ENT_QUOTES, 'UTF-8');
+$eEmail    = htmlspecialchars($data['email'] ?? '', ENT_QUOTES, 'UTF-8');
+$eNumber   = htmlspecialchars($data['number'] ?? '', ENT_QUOTES, 'UTF-8');
+$eBusiness = htmlspecialchars($data['business'] ?? 'Not provided', ENT_QUOTES, 'UTF-8');
+$eState    = htmlspecialchars($data['state'] ?? 'Not provided', ENT_QUOTES, 'UTF-8');
+$eQuery    = nl2br(htmlspecialchars($data['query'] ?? '—', ENT_QUOTES, 'UTF-8'));
+$sentAt    = date('d M Y, h:i A');
+?>
 <!DOCTYPE html>
-<html>
-
-<body>
-    <table>
-        <tr>
-            <td colspan="2">
-                <h3>Contact Information</h3>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Website Enquiry - Manthari</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4eee4;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#221c17;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f4eee4;padding:32px 14px;">
+    <tr>
+      <td align="center">
+        <!-- Main Card -->
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e6d8c3;">
+          <!-- Obsidian Brand Header -->
+          <tr>
+            <td style="background-color:#14100d;padding:30px 32px;text-align:center;border-bottom:3px solid #c2965a;">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:700;letter-spacing:6px;color:#e2c598;line-height:1;">MANTHARI</div>
+              <div style="margin-top:8px;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:#c9bfa9;">Rooted in Heritage &bull; Woven for the World</div>
             </td>
-        </tr>
-        <tr>
-            <td>Name:</td>
-            <td><?= $data['name']; ?></td>
-        </tr>
-        <tr>
-            <td>Email:</td>
-            <td><?= $data['email']; ?></td>
-        </tr>
+          </tr>
 
+          <!-- Intro Band -->
+          <tr>
+            <td style="padding:28px 32px 10px 32px;">
+              <div style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:#f7efe1;border:1px solid #e3cfa8;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#8c6330;">New Contact Enquiry</div>
+              <h2 style="margin:14px 0 6px 0;font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:600;color:#161311;">Client Enquiry Details</h2>
+              <p style="margin:0;font-size:13px;line-height:1.5;color:#6c6258;">Received on <?= $sentAt ?> via the Manthari website contact form.</p>
+            </td>
+          </tr>
 
-        <tr>
-            <td>State:</td>
-            <td><?= $data['state']; ?></td>
-        </tr>
-        <tr>
-            <td>Phone Number:</td>
-            <td><?= $data['number']; ?></td>
-        </tr>
+          <!-- Details Table -->
+          <tr>
+            <td style="padding:18px 32px 8px 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #eee5d8;border-radius:12px;overflow:hidden;">
+                <tr>
+                  <td style="width:34%;padding:13px 16px;background-color:#faf6ef;border-bottom:1px solid #eee5d8;font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#7a6345;">Full Name</td>
+                  <td style="padding:13px 16px;background-color:#ffffff;border-bottom:1px solid #eee5d8;font-size:14px;font-weight:600;color:#161311;"><?= $eName ?></td>
+                </tr>
+                <tr>
+                  <td style="padding:13px 16px;background-color:#faf6ef;border-bottom:1px solid #eee5d8;font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#7a6345;">Email</td>
+                  <td style="padding:13px 16px;background-color:#ffffff;border-bottom:1px solid #eee5d8;font-size:14px;">
+                    <a href="mailto:<?= $eEmail ?>" style="color:#8c6330;text-decoration:none;font-weight:600;"><?= $eEmail ?></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:13px 16px;background-color:#faf6ef;border-bottom:1px solid #eee5d8;font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#7a6345;">Phone Number</td>
+                  <td style="padding:13px 16px;background-color:#ffffff;border-bottom:1px solid #eee5d8;font-size:14px;">
+                    <a href="tel:<?= $eNumber ?>" style="color:#161311;text-decoration:none;font-weight:600;"><?= $eNumber ?></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:13px 16px;background-color:#faf6ef;border-bottom:1px solid #eee5d8;font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#7a6345;">Business</td>
+                  <td style="padding:13px 16px;background-color:#ffffff;border-bottom:1px solid #eee5d8;font-size:14px;color:#221c17;"><?= $eBusiness ?: 'Not provided' ?></td>
+                </tr>
+                <tr>
+                  <td style="padding:13px 16px;background-color:#faf6ef;font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#7a6345;">State / Region</td>
+                  <td style="padding:13px 16px;background-color:#ffffff;font-size:14px;color:#221c17;"><?= $eState ?: 'Not provided' ?></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
-        <tr>
-            <td>Bussiness:</td>
-            <td><?= $data['business']; ?></td>
-        </tr>
-        <tr>
-            <td>Message:</td>
-            <td><?= $data['query']; ?></td>
-        </tr>
+          <!-- Message Block -->
+          <tr>
+            <td style="padding:14px 32px 24px 32px;">
+              <div style="padding:18px 20px;border-radius:12px;background-color:#faf7f2;border-left:4px solid #c2965a;">
+                <div style="font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#8c6330;margin-bottom:8px;">Enquiry Message</div>
+                <div style="font-size:14px;line-height:1.68;color:#2a241f;"><?= $eQuery ?></div>
+              </div>
+            </td>
+          </tr>
 
-    </table>
+          <!-- Reply CTA -->
+          <?php if (!empty($eEmail)): ?>
+          <tr>
+            <td style="padding:0 32px 30px 32px;" align="left">
+              <a href="mailto:<?= $eEmail ?>?subject=Re%3A%20Your%20Manthari%20Towel%20Enquiry"
+                 style="display:inline-block;padding:12px 26px;border-radius:999px;background-color:#161311;color:#e2c598;font-size:13px;font-weight:700;letter-spacing:0.6px;text-decoration:none;">
+                Reply to Client &rarr;
+              </a>
+            </td>
+          </tr>
+          <?php endif; ?>
 
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#14100d;padding:20px 32px;text-align:center;">
+              <div style="font-size:12px;color:#e2c598;font-weight:600;margin-bottom:4px;">Manthari Exports &bull; Global Export Desk</div>
+              <div style="font-size:11px;color:#a89f94;line-height:1.6;">
+                +91 83003 05475 &nbsp;&bull;&nbsp; +91 99521 18426<br>
+                info@manthari.in &nbsp;&bull;&nbsp; support@manthari.in
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
-
 </html>

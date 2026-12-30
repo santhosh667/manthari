@@ -24,8 +24,8 @@ if ($_POST) {
 
     $subject = "You have a message from your client from Enquiry Page";
 
-    $to = "admin@manthari.in";
-    $from = "admin@manthari.in";
+    $toList = ["info@manthari.in", "support@manthari.in", "santhoshkathirvel007@gmail.com"];
+    $from = "info@manthari.in";
 
     //PHPMailer Object
     $mail = new PHPMailer\PHPMailer\PHPMailer(); //Argument true in constructor enables exceptions
@@ -39,8 +39,8 @@ if ($_POST) {
     //Set this to true if SMTP host requires authentication to send email
     $mail->SMTPAuth = true;
     //Provide username and password     
-    $mail->Username = "precise3dmdre@gmail.com";
-    $mail->Password = "nctdxqoxvqhflyaj";
+    $mail->Username = "santhoshkathirvel007@gmail.com";
+    $mail->Password = "lsvmugipedlrwtyw";
     //If SMTP requires TLS encryption then set it
     $mail->SMTPSecure = "ssl";
     //Set TCP port to connect to
@@ -50,9 +50,10 @@ if ($_POST) {
     $mail->From = $from;
     $mail->FromName = "Enquiry form details";
 
-    //To address and name
-    //$mail->addAddress("limtion.digital@gmail.com", "Limtion Site");
-    $mail->addAddress($to); //Recipient name is optional
+    //To addresses (send enquiry to both info and support)
+    foreach ($toList as $recipient) {
+        $mail->addAddress($recipient);
+    }
 
     //Address to which recipient will reply
     // $mail->addReplyTo("aaranrims@yourdomain.com", "Reply");
