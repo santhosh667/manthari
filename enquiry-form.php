@@ -14,7 +14,7 @@ function render_email($email, $data)
 {
     ob_start();
     include "enquiry-form.phtml";
-    return ob_get_contents();
+    return ob_get_clean();
 }
 
 if ($_POST) {
@@ -69,18 +69,25 @@ if ($_POST) {
     $mail->Body = $body;
 
 
+    $sentOk = false;
     try {
-        $mail->send();
-        echo "sent";
-        $_SESSION['status'] = "success";
+        $sentOk = $mail->send();
+        $_SESSION['status'] = $sentOk ? "success" : "failure";
     } catch (Exception $e) {
-        print_r(error_get_last());
-        echo "Error: Message not accepted";
         $_SESSION['status'] = "failure";
+    }
+
+    $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
+    if ($isAjax) {
+        header('Content-Type: application/json');
+        echo json_encode([
+            'status' => $sentOk ? 'success' : 'error',
+            'error'  => $sentOk ? '' : 'SMTP authentication failed'
+        ]);
+        exit;
     }
 
 }
 header("Location: https://manthari.in");
-//header("Location: ". $_SERVER['HTTP_REFERER']);
 exit;
 ?>

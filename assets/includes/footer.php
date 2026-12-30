@@ -335,4 +335,4 @@
     </div>
   </div>
 </div>
-<script src="assets/includes/enquiry-modal.js?v=1"></script>
+<script src="assets/includes/enquiry-modal.js?v=2"></script>

@@ -126,11 +126,45 @@
       const fd = new FormData();
       fd.append("query", summary);
 
-      fetch("enquiry-form.php", { method: "POST", body: fd, mode: "no-cors" })
+      fetch("enquiry-form.php", {
+        method: "POST",
+        body: fd,
+        headers: { "X-Requested-With": "XMLHttpRequest" }
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return { status: res.ok ? "success" : "error" }; });
+        })
+        .then(function (data) {
+          if (data && data.status === "success") {
+            if (formArea) formArea.style.display = "none";
+            if (successArea) successArea.classList.add("is-visible");
+            form.reset();
+          } else {
+            let errBox = document.getElementById("gmErrorBox");
+            if (!errBox && formArea) {
+              errBox = document.createElement("div");
+              errBox.id = "gmErrorBox";
+              errBox.style.cssText = "margin-top:12px;padding:11px 14px;border-radius:12px;background:#fdf1f0;border:1px solid rgba(180,56,48,0.3);color:#8a2923;font-size:0.84rem;font-weight:500;";
+              form.appendChild(errBox);
+            }
+            if (errBox) {
+              errBox.textContent = "Could not send enquiry email right now. Please check SMTP settings or email info@manthari.in.";
+            }
+          }
+        })
+        .catch(function () {
+          let errBox = document.getElementById("gmErrorBox");
+          if (!errBox && formArea) {
+            errBox = document.createElement("div");
+            errBox.id = "gmErrorBox";
+            errBox.style.cssText = "margin-top:12px;padding:11px 14px;border-radius:12px;background:#fdf1f0;border:1px solid rgba(180,56,48,0.3);color:#8a2923;font-size:0.84rem;font-weight:500;";
+            form.appendChild(errBox);
+          }
+          if (errBox) {
+            errBox.textContent = "Network error while sending enquiry. Please try again or email info@manthari.in.";
+          }
+        })
         .finally(function () {
-          if (formArea) formArea.style.display = "none";
-          if (successArea) successArea.classList.add("is-visible");
-          form.reset();
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.querySelector("span").textContent = "Send Enquiry";
