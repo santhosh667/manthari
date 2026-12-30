@@ -32,8 +32,8 @@ if ($_POST) {
     $mail->isSMTP();
     $mail->Host = "smtp.gmail.com";
     $mail->SMTPAuth = true;
-    $mail->Username = "santhoshkathirvel007@gmail.com"; // your Gmail
-    $mail->Password = "lsvmugipedlrwtyw";        // App password
+    $mail->Username = "info@manthari.in"; // your Gmail
+    $mail->Password = "nFjsJZKcJQdF";        // App password
     $mail->SMTPSecure = "ssl";
     $mail->Port = 465;
 
