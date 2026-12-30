@@ -9,6 +9,49 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 <!-- Shared Scroll Progress Bar -->
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+<?php
+$loaderPageLabels = [
+  'index.php' => 'Home',
+  'about.php' => 'About Manthari',
+  'product.php' => 'Our Collections',
+  'collection.php' => 'Product Showcase',
+  'contact.php' => 'Contact Desk',
+  'enquiry.php' => 'Trade Enquiry',
+  'shipping-policy.php' => 'Shipping Policy',
+  'terms-and-conditions.php' => 'Terms & Conditions',
+];
+$loaderPageLabel = $loaderPageLabels[$currentPage] ?? 'Manthari Exports';
+?>
+<!-- Common Innovative Loom Page Loader (All Pages) -->
+<link rel="stylesheet" href="assets/includes/loader.css?v=3">
+<div class="m-loader" id="manthariLoader" role="status" aria-live="polite" aria-label="Loading <?php echo htmlspecialchars($loaderPageLabel, ENT_QUOTES, 'UTF-8'); ?>">
+  <div class="m-loader-shutters" aria-hidden="true">
+    <span class="m-shutter"></span>
+    <span class="m-shutter"></span>
+    <span class="m-shutter"></span>
+    <span class="m-shutter"></span>
+  </div>
+  <canvas class="m-loader-canvas" id="mLoaderCanvas" aria-hidden="true"></canvas>
+  <div class="m-loader-aura" aria-hidden="true"></div>
+
+  <div class="m-loader-center">
+    <div class="m-wordmark-stack" aria-hidden="true">
+      <span class="m-wordmark-outline">MANTHARI</span>
+      <span class="m-wordmark-fill">MANTHARI</span>
+      <span class="m-wordmark-beam"></span>
+    </div>
+    <span class="m-loader-tagline">Rooted in Heritage, Woven for the World</span>
+  </div>
+
+  <div class="m-loader-bottom">
+    <div class="m-loader-counter" aria-hidden="true">
+      <span class="m-loader-num" id="mLoaderPercent">00</span>
+      <span class="m-loader-unit">%</span>
+    </div>
+  </div>
+</div>
+<script>document.documentElement.classList.add("m-loading");</script>
+
 <nav class="navbar navbar-expand-lg m-navbar">
   <div class="container-fluid">
     <a class="navbar-brand" href="index.php">

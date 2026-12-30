@@ -5,6 +5,38 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
+/* ============================================================
+   GLOBAL SLIM LUXURY SCROLLBAR (Obsidian Track + Brushed Gold Thumb)
+   ============================================================ */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #c2965a #14100d;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #14100d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #946c37 0%, #c2965a 50%, #e2c598 100%);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #c2965a 0%, #e2c598 100%);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* Scroll progress hairline */
 .scroll-progress {
   position: fixed;

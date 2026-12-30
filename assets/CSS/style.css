@@ -18,6 +18,21 @@
   --waterfall: "BrittanySignature", sans-serif;
 }
 
+/* Global Lenis smooth-scroll fix: prevents Bootstrap's :root scroll-behavior: smooth from fighting Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth,
+:root.lenis {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 .navbar {
   z-index: 9999;
 }

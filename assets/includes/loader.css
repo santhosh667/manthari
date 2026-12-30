@@ -1,0 +1,316 @@
+/* ============================================================
+   MANTHARI — COMMON ARCHITECTURAL LOADER (ALL PAGES EXCEPT HOME)
+   Live Woven Silk-Thread Canvas + Liquid-Gold Wordmark Fill
+   + 4-Strip Staggered Shutter Exit
+   ============================================================ */
+html.m-loading,
+html.m-loading body {
+  overflow: hidden !important;
+}
+
+.m-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(22px, 3.6vw, 44px) clamp(24px, 4.2vw, 56px);
+  pointer-events: all;
+  --ml-p: 0%;
+}
+
+.m-loader.is-done {
+  pointer-events: none;
+}
+
+.m-loader.is-hidden {
+  display: none !important;
+}
+
+/* 4-Strip Staggered Vertical Shutter Backdrop */
+.m-loader-shutters {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.m-shutter {
+  background: linear-gradient(180deg, #17120e 0%, #0f0c09 55%, #16110d 100%);
+  transform: translateY(0%);
+  transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.m-shutter:nth-child(2) { transition-delay: 0.055s; }
+.m-shutter:nth-child(3) { transition-delay: 0.11s; }
+.m-shutter:nth-child(4) { transition-delay: 0.165s; }
+
+.m-loader.is-done .m-shutter {
+  transform: translateY(-102%);
+}
+
+/* Full-Viewport Live Woven Thread Canvas */
+.m-loader-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.m-loader.is-done .m-loader-canvas {
+  opacity: 0;
+}
+
+/* Subtle Warm Radial Aura */
+.m-loader-aura {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(194, 150, 90, 0.14) 0%, rgba(194, 150, 90, 0.04) 36%, transparent 68%);
+  transition: opacity 0.4s ease;
+}
+
+.m-loader.is-done .m-loader-aura {
+  opacity: 0;
+}
+
+/* Bottom-Right Counter Rail */
+.m-loader-bottom {
+  position: absolute;
+  right: clamp(24px, 4.2vw, 56px);
+  bottom: clamp(22px, 3.6vw, 44px);
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-loader.is-done .m-loader-top {
+  opacity: 0;
+  transform: translateY(-18px);
+}
+
+.m-loader.is-done .m-loader-bottom {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.m-loader-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 239, 226, 0.56);
+}
+
+.m-loader-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d4a96a;
+  box-shadow: 0 0 10px rgba(212, 169, 106, 0.8);
+  animation: mDotPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes mDotPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.m-loader-page-pill {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 197, 152, 0.28);
+  background: rgba(226, 197, 152, 0.06);
+  backdrop-filter: blur(8px);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e2c598;
+}
+
+/* Monumental Liquid-Gold Filling Wordmark */
+.m-loader-center {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transition: opacity 0.38s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-loader.is-done .m-loader-center {
+  opacity: 0;
+  transform: scale(1.06) translateY(-14px);
+}
+
+.m-wordmark-stack {
+  position: relative;
+  display: inline-block;
+  line-height: 0.9;
+  user-select: none;
+}
+
+.m-wordmark-outline,
+.m-wordmark-fill {
+  display: block;
+  font-family: "Barlow Condensed", "Cormorant Garamond", sans-serif;
+  font-size: clamp(3.6rem, 12.5vw, 10.2rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.m-wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(226, 197, 152, 0.26);
+}
+
+.m-wordmark-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff6e4 0%, #e2c598 48%, #c2965a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  clip-path: inset(calc(100% - var(--ml-p)) 0 0 0);
+  will-change: clip-path;
+}
+
+.m-wordmark-beam {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: var(--ml-p);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #e2c598 22%, #fff8e8 50%, #e2c598 78%, transparent 100%);
+  box-shadow: 0 0 18px rgba(226, 197, 152, 0.85);
+  opacity: 0.85;
+  pointer-events: none;
+  will-change: bottom;
+}
+
+.m-loader-tagline {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  letter-spacing: 0.08em;
+  color: rgba(246, 239, 226, 0.62);
+}
+
+/* Bottom Progress Hairline + Dynamic Status + Giant Counter */
+.m-loader-status-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: min(320px, 60vw);
+}
+
+.m-loader-status {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(226, 197, 152, 0.85);
+  min-height: 1.2em;
+}
+
+.m-loader-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(226, 197, 152, 0.15);
+  overflow: hidden;
+}
+
+.m-loader-fill {
+  display: block;
+  width: var(--ml-p);
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #946c37 0%, #e2c598 70%, #fff8e8 100%);
+  box-shadow: 0 0 12px rgba(226, 197, 152, 0.65);
+  will-change: width;
+}
+
+.m-loader-counter {
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: 0.82;
+  font-family: "Barlow Condensed", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f6efe2;
+}
+
+.m-loader-num {
+  font-size: clamp(3rem, 6.4vw, 5.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.m-loader-unit {
+  font-size: clamp(1.1rem, 2vw, 1.7rem);
+  font-weight: 700;
+  color: #c2965a;
+  margin-left: 4px;
+  margin-top: 6px;
+}
+
+@media (max-width: 575px) {
+  .m-loader-kicker {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+  }
+
+  .m-loader-page-pill {
+    padding: 5px 11px;
+    font-size: 0.58rem;
+  }
+
+  .m-loader-bottom {
+    align-items: flex-end;
+  }
+
+  .m-loader-status-wrap {
+    min-width: 52vw;
+  }
+
+  .m-loader-status {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-loader-kicker-dot {
+    animation: none !important;
+  }
+
+  .m-shutter,
+  .m-loader-center,
+  .m-loader-top,
+  .m-loader-bottom {
+    transition-duration: 0.25s !important;
+  }
+}
