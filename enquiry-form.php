@@ -35,7 +35,7 @@ if ($_POST) {
     //Set PHPMailer to use SMTP.
     $mail->isSMTP();
     //Set SMTP host name                          
-    $mail->Host = "smtp.gmail.com";
+    $mail->Host = "smtp.zoho.com";
     //Set this to true if SMTP host requires authentication to send email
     $mail->SMTPAuth = true;
     //Provide username and password     
